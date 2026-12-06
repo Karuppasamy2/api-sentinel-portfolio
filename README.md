@@ -1,4 +1,4 @@
-# API Sentinel (Portfolio Edition)
+# API Sentinel
 
 API Sentinel is a passive API security review platform built with a **React** dashboard and a **FastAPI + LangGraph** backend. It parses OpenAPI/Swagger specifications, evaluates saved mock HTTP responses for security header and cookie hygiene, and produces a structured defensive report—without generating exploits or sending live probes against target services.
 
