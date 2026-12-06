@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pyyaml
+python-multipart
+langgraph
+python-dotenv
+groq
+google-genai
+requests

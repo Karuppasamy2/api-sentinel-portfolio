@@ -1,0 +1,57 @@
+{
+  "fixture_id": "cloudnotes-baseline",
+  "service": "CloudNotes API (Mock Baseline Fixture)",
+  "base_url": "https://api.cloudnotes.example",
+  "captured_at": "2026-10-15T09:30:00Z",
+  "responses": [
+    {
+      "endpoint": "/health",
+      "method": "GET",
+      "status_code": 200,
+      "latency_ms": 42.5,
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": "*",
+        "Server": "uvicorn/0.30.0"
+      },
+      "body_preview": {
+        "status": "healthy",
+        "version": "1.2.0"
+      }
+    },
+    {
+      "endpoint": "/v1/auth/session",
+      "method": "POST",
+      "status_code": 200,
+      "latency_ms": 118.2,
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Content-Type-Options": "nosniff",
+        "Set-Cookie": [
+          "session_id=demo_opaque_token; Path=/; HttpOnly",
+          "ui_theme=light; Path=/; SameSite=Lax"
+        ]
+      },
+      "body_preview": {
+        "authenticated": true,
+        "expires_in": 3600
+      }
+    },
+    {
+      "endpoint": "/v1/notes/42",
+      "method": "GET",
+      "status_code": 200,
+      "latency_ms": 63.0,
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "no-store"
+      },
+      "body_preview": {
+        "note_id": "42",
+        "title": "Architecture Review Notes"
+      }
+    }
+  ]
+}

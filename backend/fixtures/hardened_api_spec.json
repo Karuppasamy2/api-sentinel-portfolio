@@ -1,0 +1,74 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "CloudNotes API (Hardened Profile)",
+    "version": "1.2.1",
+    "description": "Hardened OpenAPI specification with explicit Bearer auth scheme and scoped routes."
+  },
+  "servers": [
+    {
+      "url": "https://api.cloudnotes.example"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    { "bearerAuth": [] }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Service health check",
+        "security": [],
+        "responses": {
+          "200": { "description": "Service is healthy" }
+        }
+      }
+    },
+    "/v1/auth/session": {
+      "post": {
+        "summary": "Create user session cookie",
+        "responses": {
+          "200": { "description": "Session cookie issued" }
+        }
+      }
+    },
+    "/v1/notes": {
+      "get": {
+        "summary": "List workspace notes",
+        "responses": {
+          "200": { "description": "Array of notes" }
+        }
+      },
+      "post": {
+        "summary": "Create a new note",
+        "responses": {
+          "201": { "description": "Note created" }
+        }
+      }
+    },
+    "/v1/notes/{note_id}": {
+      "get": {
+        "summary": "Get note by ID",
+        "parameters": [
+          {
+            "name": "note_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Note details" }
+        }
+      }
+    }
+  }
+}

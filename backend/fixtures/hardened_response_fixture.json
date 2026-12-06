@@ -1,0 +1,51 @@
+{
+  "fixture_id": "cloudnotes-hardened",
+  "service": "CloudNotes API (Mock Hardened Fixture)",
+  "base_url": "https://api.cloudnotes.example",
+  "captured_at": "2026-10-16T14:00:00Z",
+  "responses": [
+    {
+      "endpoint": "/health",
+      "method": "GET",
+      "status_code": 200,
+      "latency_ms": 28.4,
+      "headers": {
+        "Content-Type": "application/json",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "geolocation=(), microphone=()",
+        "Access-Control-Allow-Origin": "https://app.cloudnotes.example"
+      },
+      "body_preview": {
+        "status": "healthy",
+        "version": "1.2.1"
+      }
+    },
+    {
+      "endpoint": "/v1/auth/session",
+      "method": "POST",
+      "status_code": 200,
+      "latency_ms": 54.1,
+      "headers": {
+        "Content-Type": "application/json",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "geolocation=(), microphone=()",
+        "Cache-Control": "no-store",
+        "Set-Cookie": [
+          "__Host-session_id=demo_hardened_token; Path=/; HttpOnly; Secure; SameSite=Strict"
+        ]
+      },
+      "body_preview": {
+        "authenticated": true,
+        "expires_in": 3600
+      }
+    }
+  ]
+}
